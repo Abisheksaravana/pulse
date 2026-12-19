@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="Opportunities" icon-name="standard:opportunity">
+        <div class="slds-p-around_medium">
+            <template lwc:if={isLoading}>
+                <div class="slds-align_absolute-center slds-p-around_medium">
+                    <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:elseif={errorMessage}>
+                <div class="slds-text-color_error" role="alert">{errorMessage}</div>
+            </template>
+
+            <template lwc:elseif={hasOpportunities}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={opportunities}
+                    columns={columns}
+                    hide-checkbox-column
+                >
+                </lightning-datatable>
+            </template>
+
+            <template lwc:else>
+                <div class="slds-text-color_weak">No opportunities found for this account.</div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
