@@ -29,10 +29,16 @@ export default class AccountOpportunitiesTable extends LightningElement {
         this.isLoading = false;
 
         if (data) {
-            this.opportunities = data.map((opportunity) => ({
-                ...opportunity,
-                opportunityUrl: `/lightning/r/Opportunity/${opportunity.Id}/view`
-            }));
+            this.opportunities = data.map(
+                ({ Id, Name, StageName, CloseDate, Type }) => ({
+                    Id,
+                    Name,
+                    StageName,
+                    CloseDate,
+                    Type,
+                    opportunityUrl: `/lightning/r/Opportunity/${Id}/view`
+                })
+            );
             this.error = undefined;
         } else if (error) {
             this.error = error;
